@@ -1,65 +1,93 @@
-import { APP_VERSION, DOWNLOAD_SIZE, DOWNLOAD_URL, downloadSteps } from '../data/content';
-import { Download } from 'lucide-react';
+import { APP_VERSION, DOWNLOAD_SIZE, DOWNLOAD_URL, downloadSteps, PREMIUM_PRICE } from '../data/content';
+import { Icon } from './Icon';
+import { TutorialVideo } from './TutorialSection';
+
+const faqs = [
+  {
+    q: '¿De verdad es gratis?',
+    a: `Sí. El plan Gratis no vence y no pide tarjeta. Si quieres todos los juegos y overlays, Premium cuesta ${PREMIUM_PRICE} al mes.`,
+  },
+  {
+    q: '¿Funciona con OBS y TikTok Live Studio?',
+    a: 'Sí. Cada overlay tiene un enlace: lo pegas como fuente de navegador en OBS o Live Studio y aparece en tu transmisión en formato vertical.',
+  },
+  {
+    q: 'Windows dice que “protegió mi PC”. ¿Es seguro?',
+    a: 'Es un aviso normal de SmartScreen para programas sin certificado de pago. Pulsa “Más información” y luego “Ejecutar de todas formas”. El instalador se descarga del release oficial en GitHub.',
+  },
+  {
+    q: '¿Cómo pago y activo Premium?',
+    a: 'Escríbenos por WhatsApp, te pasamos los datos de pago y activamos tu cuenta manualmente. Luego cierras sesión en la app y vuelves a entrar.',
+  },
+  {
+    q: '¿Funciona en Mac o en el celular?',
+    a: 'Livecoins es una app para Windows 10 y 11, que es donde corren los juegos y OBS. Tu LIVE puede verse en cualquier dispositivo.',
+  },
+  {
+    q: '¿Qué es el plan Agencia?',
+    a: 'Si te aceptan en nuestra red de creadores de TikTok LIVE, tienes Premium en $0 mientras pertenezcas a la agencia, además de soporte y entrenamiento 1 a 1.',
+  },
+];
 
 export function DownloadSection() {
   return (
-    <section id="descargar" className="section-pad relative overflow-hidden scroll-mt-24">
-      <div className="site-grid absolute inset-0 opacity-40" />
-      <div className="relative mx-auto max-w-6xl">
-        <div className="text-center mb-10">
-          <h2 className="section-title">
-            Descarga e <span className="text-live-gold">instala</span>
-          </h2>
-          <p className="section-sub mx-auto">
-            Setup oficial desde GitHub. En 2 minutos estás listo para el LIVE.
-          </p>
-        </div>
+    <section id="instalar" className="section section-alt">
+      <div className="wrap install-grid">
+        <div>
+          <p className="kicker">Instalación</p>
+          <h2 className="h-section">Listo para transmitir en un par de minutos</h2>
 
-        <ol className="mx-auto mb-12 grid max-w-4xl gap-3 sm:grid-cols-2">
-          {downloadSteps.map((step, i) => (
-            <li
-              key={step}
-              className="flex gap-3 rounded-xl border border-white/[0.07] bg-[#0c1422]/90 px-4 py-3.5"
-            >
-              <span className="font-display text-live-gold font-bold">{i + 1}.</span>
-              <span className="text-sm text-white/70 leading-snug">{step}</span>
-            </li>
-          ))}
-        </ol>
+          <ol className="steps install-steps" style={{ marginTop: 30 }}>
+            {downloadSteps.map((s, n) => (
+              <li key={s} className="step">
+                <span className="step-n">{n + 1}</span>
+                <div>
+                  <h3>{s}</h3>
+                </div>
+              </li>
+            ))}
+          </ol>
 
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div className="text-white/70 space-y-4 text-base leading-relaxed">
-            <div className="note-callout !py-3 !text-sm">
-              <strong className="text-white/80">¿Windows te bloquea?</strong> Es normal. El
-              instalador no tiene certificado de pago. Pulsa <em>Más información</em> y luego{' '}
-              <em>Ejecutar de todas formas</em>. La app es segura.
-            </div>
-            <a
-              href={DOWNLOAD_URL}
-              className="btn-glow mt-2 !from-live-gold !to-live-gold-dark !text-[#2a1c00]"
-            >
-              <Download size={18} />
-              Descargar v{APP_VERSION}
+          <div style={{ marginTop: 26, display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
+            <a href={DOWNLOAD_URL} className="btn btn-coin">
+              <Icon name="download" size={19} />
+              Descargar Livecoins {APP_VERSION}
             </a>
-            <p className="text-sm text-white/40">
-              {DOWNLOAD_SIZE} · Windows 10/11 · Release oficial en GitHub
-            </p>
+            <span style={{ color: 'var(--faint)', fontSize: '0.92rem' }}>
+              {DOWNLOAD_SIZE.replace('~', '')}, instalador para Windows
+            </span>
           </div>
 
-          <div className="relative h-[280px] sm:h-[320px]">
-            <div className="win-alert win-alert-back">
-              <div className="win-alert-bar">Windows protegió su PC</div>
+          <div className="smartscreen">
+            <div className="ss-window" aria-hidden="true">
+              <b>Windows protegió su PC</b>
               <p>Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida.</p>
-              <span className="win-alert-btn">No ejecutar</span>
-            </div>
-            <div className="win-alert win-alert-front">
-              <div className="win-alert-bar">Windows protegió su PC</div>
-              <p>Livecoins.Setup.exe. Pulsa Más información y luego Ejecutar de todas formas.</p>
-              <div className="flex gap-2 mt-3">
-                <span className="win-alert-btn win-alert-btn-ghost">Más información</span>
-                <span className="win-alert-btn">Ejecutar</span>
+              <div className="ss-btns">
+                <span className="hl">Más información</span>
+                <span>Ejecutar de todas formas</span>
               </div>
             </div>
+            <p className="ss-copy">
+              <b>¿Te sale esta ventana?</b> Es normal. Pulsa <b>Más información</b> y luego{' '}
+              <b>Ejecutar de todas formas</b>.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <TutorialVideo />
+
+          <div className="faq">
+            <h3 className="faq-title">Preguntas frecuentes</h3>
+            {faqs.map((f) => (
+              <details key={f.q}>
+                <summary>
+                  {f.q}
+                  <Icon name="plus" size={20} />
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </div>

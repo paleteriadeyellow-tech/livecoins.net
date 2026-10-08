@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Download, Menu, X } from 'lucide-react';
 import { DOWNLOAD_URL, whatsappBuyUrl } from '../data/content';
+import { Icon } from './Icon';
 import { Logo } from './Logo';
 
 const links = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#demo', label: 'Demo' },
+  { href: '#como-funciona', label: 'Cómo funciona' },
   { href: '#juegos', label: 'Juegos' },
+  { href: '#herramientas', label: 'Herramientas' },
   { href: '#planes', label: 'Planes' },
-  { href: '#descargar', label: 'Instalar' },
+  { href: '#instalar', label: 'Instalar' },
 ];
 
 export function Header() {
@@ -17,86 +17,63 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-live-bg/90 backdrop-blur-xl border-b border-live-border/50 shadow-lg' : 'bg-transparent'
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <a href="#inicio" className="group transition-opacity hover:opacity-90">
+    <header className={`site-header ${scrolled || open ? 'is-scrolled' : ''}`}>
+      <div className="wrap">
+        <a href="#inicio" aria-label="Livecoins, ir al inicio">
           <Logo />
         </a>
 
-        <nav className="hidden items-center gap-6 lg:gap-8 md:flex">
+        <nav className="nav-links" aria-label="Principal">
           {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm font-semibold uppercase tracking-wider text-white/70 transition-colors hover:text-live-cyan"
-            >
+            <a key={l.href} href={l.href}>
               {l.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <a
-            href={whatsappBuyUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-outline text-xs py-2.5 px-4"
-          >
-            Premium
+        <div className="nav-actions">
+          <a href={whatsappBuyUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+            Comprar Premium
           </a>
-          <a
-            href={DOWNLOAD_URL}
-            className="btn-glow text-xs py-2.5 px-5 !from-live-gold !to-live-gold-dark !text-[#2a1c00] hover:!shadow-glow-gold"
-          >
-            <Download size={16} />
+          <a href={DOWNLOAD_URL} className="btn btn-coin btn-sm">
+            <Icon name="download" size={17} />
             Descargar
           </a>
         </div>
 
         <button
           type="button"
-          className="rounded-lg p-2 text-white/80 hover:bg-white/10 md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label="Menú"
+          className="menu-btn"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="menu-movil"
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          <Icon name={open ? 'close' : 'menu'} size={22} />
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-live-border/50 bg-live-panel/95 backdrop-blur-xl md:hidden">
-          <nav className="flex flex-col gap-1 px-4 py-4">
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="rounded-lg px-4 py-3 font-semibold text-white/80 hover:bg-white/5 hover:text-live-cyan"
-                onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </a>
-            ))}
-            <a
-              href={DOWNLOAD_URL}
-              className="btn-glow mt-2 justify-center !from-live-gold !to-live-gold-dark !text-[#2a1c00]"
-            >
-              <Download size={18} />
-              Descargar App
+        <nav id="menu-movil" className="mobile-menu" aria-label="Menú móvil">
+          {links.map((l) => (
+            <a key={l.href} href={l.href} className="mm-link" onClick={() => setOpen(false)}>
+              {l.label}
             </a>
-            <a href={whatsappBuyUrl()} target="_blank" rel="noopener noreferrer" className="btn-outline mt-2 justify-center">
-              Comprar Premium
-            </a>
-          </nav>
-        </div>
+          ))}
+          <a href={DOWNLOAD_URL} className="btn btn-coin btn-block">
+            <Icon name="download" size={18} />
+            Descargar gratis
+          </a>
+          <a href={whatsappBuyUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-block">
+            Comprar Premium
+          </a>
+        </nav>
       )}
     </header>
   );

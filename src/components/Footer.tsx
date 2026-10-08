@@ -1,26 +1,26 @@
-import { APP_VERSION, DOWNLOAD_URL, RELEASES_URL } from '../data/content';
+import { APP_VERSION, RELEASES_URL, whatsappBuyUrl } from '../data/content';
 import { Logo } from './Logo';
 
 export function Footer() {
   return (
-    <footer className="border-t border-live-border/40 bg-live-bg/80">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <Logo compact />
-
-          <nav className="flex flex-wrap justify-center gap-6 text-sm text-white/50">
-            <a href="#descargar" className="hover:text-live-gold transition-colors">Descargar v{APP_VERSION}</a>
-            <a href="#inicio" className="hover:text-live-cyan transition-colors">Inicio</a>
-            <a href="#juegos" className="hover:text-live-cyan transition-colors">Juegos</a>
-            <a href="#planes" className="hover:text-live-cyan transition-colors">Planes</a>
-            <a href={DOWNLOAD_URL} className="hover:text-live-gold transition-colors">Instalador .exe</a>
-            <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className="hover:text-live-cyan transition-colors">GitHub</a>
-          </nav>
-
-          <p className="text-xs text-white/30 text-center md:text-right">
-            © {new Date().getFullYear()} Livecoins. TikTok LIVE interactivo.
-          </p>
-        </div>
+    <footer className="site-footer">
+      <div className="wrap footer-row">
+        <Logo compact />
+        <nav className="footer-links" aria-label="Pie de página">
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#juegos">Juegos</a>
+          <a href="#planes">Planes</a>
+          <a href="#instalar">Instalar</a>
+          <a href={whatsappBuyUrl()} target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+          <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">
+            Versiones en GitHub
+          </a>
+        </nav>
+        <p>
+          © {new Date().getFullYear()} Livecoins, versión {APP_VERSION}
+        </p>
       </div>
     </footer>
   );

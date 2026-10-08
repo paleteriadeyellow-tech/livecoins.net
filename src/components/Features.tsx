@@ -1,64 +1,96 @@
-import { Bell, Download, Gamepad2, Headphones, Layers } from 'lucide-react';
-import { DOWNLOAD_URL } from '../data/content';
+import { publicAsset, screenshots } from '../data/content';
 
-const highlights = [
-  {
-    icon: Gamepad2,
-    title: 'Regalos → acción en el juego',
-    desc: 'Rosa, león o cualquier regalo spawnea enemigos, bosses y efectos en tiempo real.',
-  },
-  {
-    icon: Layers,
-    title: 'Overlays listos para OBS',
-    desc: 'Contadores, metas y batallas 3:4. Copia el enlace y pégalo en OBS o Live Studio.',
-  },
-  {
-    icon: Bell,
-    title: 'Alertas que se sienten',
-    desc: 'Sonido, video y clips al instante. El chat nota que su regalo hizo algo.',
-  },
-  {
-    icon: Headphones,
-    title: 'Te ayudamos a arrancar',
-    desc: 'Soporte por WhatsApp para instalar, activar Premium y dejar el LIVE listo.',
-  },
+const overlays = [
+  'Contador de wins',
+  'Meta de regalos',
+  'Batalla de likes',
+  'Batalla de regalos',
+  'Ranking de donadores',
+  'Alcancía de regalos',
+  'Alerta de seguidor',
+  'Únete al LIVE',
 ];
 
+function Shot({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="tile-shot">
+      <img src={publicAsset(src)} alt={alt} loading="lazy" decoding="async" />
+    </div>
+  );
+}
+
+/** Herramientas de la app con capturas reales del panel. */
 export function Features() {
   return (
-    <section id="caracteristicas" className="section-pad pt-8 relative">
-      <div className="site-grid absolute inset-0 opacity-30 pointer-events-none" />
-      <div className="relative mx-auto max-w-6xl">
-        <div className="text-center mb-12">
-          <h2 className="section-title">
-            Por qué la <span className="text-live-gold">descargan</span>
-          </h2>
-          <p className="section-sub mx-auto">
-            No es solo un overlay. Es la app que hace que el chat juegue contigo.
+    <section id="herramientas" className="section">
+      <div className="wrap">
+        <div className="section-head split">
+          <div>
+            <p className="kicker">Herramientas</p>
+            <h2 className="h-section">Todo tu LIVE se maneja desde un solo panel</h2>
+          </div>
+          <p className="lead">
+            Lo que ves aquí son pantallas reales de la app. Eliges el regalo, eliges lo que pasa, y
+            Livecoins se encarga del resto mientras transmites.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {highlights.map((item) => (
-            <article
-              key={item.title}
-              className="rounded-2xl border border-white/[0.07] bg-[#0c1422]/90 p-6 hover:border-live-gold/35 hover:shadow-glow-gold transition-all"
-            >
-              <item.icon className="text-live-gold mb-4" size={22} />
-              <h3 className="font-display font-bold text-base">{item.title}</h3>
-              <p className="mt-2 text-sm text-white/50 leading-relaxed">{item.desc}</p>
-            </article>
-          ))}
-        </div>
+        <div className="bento">
+          <article className="tile tile-a">
+            <div className="tile-copy">
+              <h3>Cada regalo de TikTok, conectado a una acción</h3>
+              <p>
+                Busca cualquier regalo del catálogo y asígnale un spawn, un comando, un sonido o un
+                video. De la rosa al universo.
+              </p>
+            </div>
+            <Shot src={screenshots.regalos} alt="Panel para elegir regalos de TikTok en Livecoins" />
+          </article>
 
-        <div className="mt-10 flex justify-center">
-          <a
-            href={DOWNLOAD_URL}
-            className="btn-glow !from-live-gold !to-live-gold-dark !text-[#2a1c00] hover:!shadow-glow-gold"
-          >
-            <Download size={18} />
-            Quiero descargar Livecoins
-          </a>
+          <article className="tile tile-b">
+            <div className="tile-copy">
+              <h3>Acciones a tu medida</h3>
+              <p>Teclas, comandos, imágenes, GIFs y sonidos. Combina varios en un solo regalo.</p>
+            </div>
+            <Shot src={screenshots.acciones} alt="Editor de acciones de Livecoins" />
+          </article>
+
+          <article className="tile tile-c">
+            <div className="tile-copy">
+              <h3>El chat en voz alta</h3>
+              <p>Lee los comentarios con voces de TikTok, en español y con filtros por tipo de usuario.</p>
+            </div>
+            <Shot src={screenshots.chatTts} alt="Configuración de Chat TTS en Livecoins" />
+          </article>
+
+          <article className="tile tile-d">
+            <div className="tile-copy">
+              <h3>Overlays listos para OBS y Live Studio</h3>
+              <p>Copia el enlace, pégalo como fuente de navegador y ya. Formato vertical 3:4.</p>
+            </div>
+            <ul className="overlay-list">
+              {overlays.map((o) => (
+                <li key={o}>{o}</li>
+              ))}
+            </ul>
+            <p className="tile-stat">40+</p>
+          </article>
+
+          <article className="tile tile-e">
+            <div className="tile-copy">
+              <h3>Temporizador que crece con regalos</h3>
+              <p>Ideal para maratones: cada moneda, like o seguidor suma segundos al reloj.</p>
+            </div>
+            <Shot src={screenshots.temporizador} alt="Temporizador por interacción de Livecoins" />
+          </article>
+
+          <article className="tile tile-f">
+            <div className="tile-copy">
+              <h3>Alertas de sonido</h3>
+              <p>Tu biblioteca de audios, lista para sonar cuando llega el regalo indicado.</p>
+            </div>
+            <Shot src={screenshots.alertasSonoras} alt="Lista de sonidos de alertas en Livecoins" />
+          </article>
         </div>
       </div>
     </section>

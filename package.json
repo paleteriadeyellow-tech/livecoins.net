@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build && node scripts/sync-docs.mjs",
     "preview": "vite preview",
     "capture": "node scripts/capture-screenshots.mjs",
-    "sync:game-images": "node scripts/sync-game-images.mjs"
+    "sync:game-images": "node scripts/sync-game-images.mjs",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

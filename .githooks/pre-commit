@@ -1,0 +1,16 @@
+#!/bin/sh
+# Livecoins: recompila la página antes de cada commit.
+# Así la carpeta docs/ (la que publica GitHub Pages) nunca se queda con un diseño viejo.
+
+echo "Livecoins: compilando la página con npm run build..."
+npm run build
+if [ $? -ne 0 ]; then
+  echo ""
+  echo "La compilación falló, así que el commit se canceló para no publicar algo roto."
+  echo "Revisa el error de arriba, corrígelo y vuelve a hacer commit."
+  exit 1
+fi
+
+git add docs
+echo "Livecoins: docs/ actualizado y agregado al commit."
+exit 0

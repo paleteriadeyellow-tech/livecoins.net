@@ -41,9 +41,8 @@ export function Pricing() {
   return (
     <section id="planes" className="section">
       <div className="wrap">
-        <div className="section-head" style={{ justifyItems: 'center', textAlign: 'center' }}>
-          <p className="kicker">Planes</p>
-          <h2 className="h-section" style={{ maxWidth: '20ch' }}>
+        <div className="sec-head center">
+          <h2 className="title" style={{ maxWidth: '18ch' }}>
             Empieza gratis. Sube a Premium cuando tu LIVE lo pida.
           </h2>
           <p className="lead">
@@ -53,14 +52,14 @@ export function Pricing() {
 
         <div className="plans">
           <article className="plan">
-            <h3 className="plan-name">Gratis</h3>
+            <h3>Gratis</h3>
             <div className="plan-price">
               <strong>$0</strong>
               <span>para siempre</span>
             </div>
             <p className="plan-desc">Lo esencial para tu primer LIVE interactivo.</p>
             <List items={planFree} />
-            <a href={DOWNLOAD_URL} className="btn btn-ghost btn-block">
+            <a href={DOWNLOAD_URL} className="btn btn-line btn-block">
               <Icon name="download" size={18} />
               Descargar gratis
             </a>
@@ -68,7 +67,7 @@ export function Pricing() {
 
           <article className="plan plan-premium">
             <span className="plan-tag">El más elegido</span>
-            <h3 className="plan-name">Premium</h3>
+            <h3>Premium</h3>
             <div className="plan-price">
               <strong>{amount}</strong>
               <span>{unit} al mes</span>
@@ -83,7 +82,7 @@ export function Pricing() {
           </article>
 
           <article className="plan">
-            <h3 className="plan-name">Agencia</h3>
+            <h3>Agencia</h3>
             <div className="plan-price">
               <strong>$0</strong>
               <span>mientras estés en la agencia</span>
@@ -92,7 +91,7 @@ export function Pricing() {
               Premium sin costo para creadores aceptados en nuestra red de TikTok LIVE.
             </p>
             <List items={planAgency} />
-            <a href={AGENCY_APPLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-block">
+            <a href={AGENCY_APPLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-line btn-block">
               Aplicar a la agencia
               <Icon name="external" size={16} />
             </a>

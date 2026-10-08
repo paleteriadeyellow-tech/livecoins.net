@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: '¿Funciona en Mac o en el celular?',
-    a: 'Livecoins es una app para Windows 10 y 11, que es donde corren los juegos y OBS. Tu LIVE puede verse en cualquier dispositivo.',
+    a: 'Livecoins es una app para Windows 10 y 11, que es donde corren los juegos y OBS. Tu LIVE se ve igual en cualquier dispositivo.',
   },
   {
     q: '¿Qué es el plan Agencia?',
@@ -31,31 +31,26 @@ const faqs = [
 
 export function DownloadSection() {
   return (
-    <section id="instalar" className="section section-alt">
-      <div className="wrap install-grid">
+    <section id="instalar" className="section">
+      <div className="wrap install">
         <div>
-          <p className="kicker">Instalación</p>
-          <h2 className="h-section">Listo para transmitir en un par de minutos</h2>
+          <h2 className="title">Listo para transmitir en un par de minutos</h2>
 
-          <ol className="steps install-steps" style={{ marginTop: 30 }}>
+          <ol className="isteps">
             {downloadSteps.map((s, n) => (
-              <li key={s} className="step">
-                <span className="step-n">{n + 1}</span>
-                <div>
-                  <h3>{s}</h3>
-                </div>
+              <li key={s}>
+                <span className="n">{n + 1}</span>
+                {s}
               </li>
             ))}
           </ol>
 
-          <div style={{ marginTop: 26, display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
+          <div className="dl-row">
             <a href={DOWNLOAD_URL} className="btn btn-coin">
               <Icon name="download" size={19} />
               Descargar Livecoins {APP_VERSION}
             </a>
-            <span style={{ color: 'var(--faint)', fontSize: '0.92rem' }}>
-              {DOWNLOAD_SIZE.replace('~', '')}, instalador para Windows
-            </span>
+            <span>{DOWNLOAD_SIZE.replace('~', '')}, instalador para Windows</span>
           </div>
 
           <div className="smartscreen">
@@ -76,9 +71,8 @@ export function DownloadSection() {
 
         <div>
           <TutorialVideo />
-
           <div className="faq">
-            <h3 className="faq-title">Preguntas frecuentes</h3>
+            <h3>Preguntas frecuentes</h3>
             {faqs.map((f) => (
               <details key={f.q}>
                 <summary>

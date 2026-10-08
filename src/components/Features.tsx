@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { publicAsset, screenshots } from '../data/content';
 
 const overlays = [
@@ -11,86 +12,131 @@ const overlays = [
   'Únete al LIVE',
 ];
 
-function Shot({ src, alt }: { src: string; alt: string }) {
-  return (
-    <div className="tile-shot">
-      <img src={publicAsset(src)} alt={alt} loading="lazy" decoding="async" />
-    </div>
-  );
-}
+const stops = [
+  {
+    id: 'regalos',
+    title: 'Cada regalo, conectado a una acción',
+    desc: 'Busca cualquier regalo de TikTok y asígnale un spawn, un comando, un sonido o un video.',
+    shot: screenshots.regalos,
+    window: 'Elegir regalo',
+  },
+  {
+    id: 'acciones',
+    title: 'Acciones a tu medida',
+    desc: 'Teclas, comandos, imágenes, GIFs y sonidos. Combina varios en un solo regalo.',
+    shot: screenshots.acciones,
+    window: 'Nueva acción',
+  },
+  {
+    id: 'overlays',
+    title: 'Overlays para OBS y Live Studio',
+    desc: 'Copia el enlace, pégalo como fuente de navegador y listo. Formato vertical 3:4.',
+    shot: null,
+    window: 'Overlays',
+  },
+  {
+    id: 'tts',
+    title: 'El chat en voz alta',
+    desc: 'Lee los comentarios con voces de TikTok, en español y con filtros por tipo de usuario.',
+    shot: screenshots.chatTts,
+    window: 'Chat TTS',
+  },
+  {
+    id: 'timer',
+    title: 'Temporizador para maratones',
+    desc: 'Cada moneda, like o seguidor suma segundos al reloj de tu subathon.',
+    shot: screenshots.temporizador,
+    window: 'Temporizador',
+  },
+  {
+    id: 'sonidos',
+    title: 'Alertas de sonido',
+    desc: 'Tu biblioteca de audios, lista para sonar cuando llega el regalo indicado.',
+    shot: screenshots.alertasSonoras,
+    window: 'Lista de sonidos',
+  },
+] as const;
 
-/** Herramientas de la app con capturas reales del panel. */
+type StopId = (typeof stops)[number]['id'];
+
+/** Recorrido por el panel: eliges una función y ves la pantalla real. */
 export function Features() {
+  const [active, setActive] = useState<StopId>('regalos');
+  const [manual, setManual] = useState(false);
+  const manualRef = useRef(false);
+  const stop = stops.find((s) => s.id === active) ?? stops[0];
+
+  useEffect(() => {
+    const t = window.setInterval(() => {
+      if (manualRef.current) return;
+      setActive((cur) => {
+        const n = stops.findIndex((s) => s.id === cur);
+        return stops[(n + 1) % stops.length].id;
+      });
+    }, 6000);
+    return () => window.clearInterval(t);
+  }, []);
+
   return (
     <section id="herramientas" className="section">
       <div className="wrap">
-        <div className="section-head split">
-          <div>
-            <p className="kicker">Herramientas</p>
-            <h2 className="h-section">Todo tu LIVE se maneja desde un solo panel</h2>
-          </div>
+        <div className="sec-head split">
+          <h2 className="title">Todo tu LIVE, manejado desde un solo panel</h2>
           <p className="lead">
-            Lo que ves aquí son pantallas reales de la app. Eliges el regalo, eliges lo que pasa, y
-            Livecoins se encarga del resto mientras transmites.
+            Estas son pantallas reales de la app. Toca cada función para ver cómo se configura.
           </p>
         </div>
 
-        <div className="bento">
-          <article className="tile tile-a">
-            <div className="tile-copy">
-              <h3>Cada regalo de TikTok, conectado a una acción</h3>
-              <p>
-                Busca cualquier regalo del catálogo y asígnale un spawn, un comando, un sonido o un
-                video. De la rosa al universo.
-              </p>
-            </div>
-            <Shot src={screenshots.regalos} alt="Panel para elegir regalos de TikTok en Livecoins" />
-          </article>
+        <div className="tour">
+          <div className="tour-list" role="tablist" aria-label="Funciones de Livecoins">
+            {stops.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                role="tab"
+                id={`tab-${s.id}`}
+                aria-selected={active === s.id}
+                aria-controls="tour-panel"
+                className="tour-item"
+                onClick={() => {
+                  manualRef.current = true;
+                  setManual(true);
+                  setActive(s.id);
+                }}
+              >
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+                {active === s.id && (
+                  <span className={`prog ${manual ? 'done' : ''}`}>
+                    <i key={s.id} />
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
 
-          <article className="tile tile-b">
-            <div className="tile-copy">
-              <h3>Acciones a tu medida</h3>
-              <p>Teclas, comandos, imágenes, GIFs y sonidos. Combina varios en un solo regalo.</p>
+          <div className="window" id="tour-panel" role="tabpanel" aria-labelledby={`tab-${stop.id}`}>
+            <div className="window-bar">
+              <i />
+              <i />
+              <i />
+              <span>Livecoins · {stop.window}</span>
             </div>
-            <Shot src={screenshots.acciones} alt="Editor de acciones de Livecoins" />
-          </article>
-
-          <article className="tile tile-c">
-            <div className="tile-copy">
-              <h3>El chat en voz alta</h3>
-              <p>Lee los comentarios con voces de TikTok, en español y con filtros por tipo de usuario.</p>
+            <div className="window-body">
+              {stop.shot ? (
+                <img key={stop.id} src={publicAsset(stop.shot)} alt={`Pantalla de ${stop.window} en Livecoins`} />
+              ) : (
+                <div key={stop.id}>
+                  <p className="ov-big">40+</p>
+                  <ul className="ov-list">
+                    {overlays.map((o) => (
+                      <li key={o}>{o}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-            <Shot src={screenshots.chatTts} alt="Configuración de Chat TTS en Livecoins" />
-          </article>
-
-          <article className="tile tile-d">
-            <div className="tile-copy">
-              <h3>Overlays listos para OBS y Live Studio</h3>
-              <p>Copia el enlace, pégalo como fuente de navegador y ya. Formato vertical 3:4.</p>
-            </div>
-            <ul className="overlay-list">
-              {overlays.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-            <p className="tile-stat">40+</p>
-          </article>
-
-          <article className="tile tile-e">
-            <div className="tile-copy">
-              <h3>Temporizador que crece con regalos</h3>
-              <p>Ideal para maratones: cada moneda, like o seguidor suma segundos al reloj.</p>
-            </div>
-            <Shot src={screenshots.temporizador} alt="Temporizador por interacción de Livecoins" />
-          </article>
-
-          <article className="tile tile-f">
-            <div className="tile-copy">
-              <h3>Alertas de sonido</h3>
-              <p>Tu biblioteca de audios, lista para sonar cuando llega el regalo indicado.</p>
-            </div>
-            <Shot src={screenshots.alertasSonoras} alt="Lista de sonidos de alertas en Livecoins" />
-          </article>
+          </div>
         </div>
       </div>
     </section>

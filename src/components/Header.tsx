@@ -38,7 +38,7 @@ export function Header() {
         </nav>
 
         <div className="nav-actions">
-          <a href={whatsappBuyUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+          <a href={whatsappBuyUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-line btn-sm">
             Comprar Premium
           </a>
           <a href={DOWNLOAD_URL} className="btn btn-coin btn-sm">
@@ -70,7 +70,7 @@ export function Header() {
             <Icon name="download" size={18} />
             Descargar gratis
           </a>
-          <a href={whatsappBuyUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-block">
+          <a href={whatsappBuyUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-line btn-block">
             Comprar Premium
           </a>
         </nav>

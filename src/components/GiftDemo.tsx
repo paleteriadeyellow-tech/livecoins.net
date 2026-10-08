@@ -74,28 +74,35 @@ export function GiftDemo() {
 
   return (
     <div className="demo">
-      <div className="demo-tabs" role="tablist" aria-label="Elige un juego para la demo">
-        {scenes.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            role="tab"
-            aria-selected={activeId === s.id}
-            className="demo-tab"
-            onClick={() => {
-              userTouched.current = true;
-              setActiveId(s.id);
-              setBurst((n) => n + 1);
-            }}
-          >
-            <span aria-hidden="true">{s.emoji}</span>
-            {s.tab}
-          </button>
-        ))}
+      <div className="demo-bar">
+        <p aria-live="polite">
+          <b>
+            {scene.gift} ×{scene.count}
+          </b>{' '}
+          en {scene.tab}: {scene.result.toLowerCase()}.
+        </p>
+        <div className="seg" role="tablist" aria-label="Elige un juego para la demo">
+          {scenes.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              role="tab"
+              aria-selected={activeId === s.id}
+              onClick={() => {
+                userTouched.current = true;
+                setActiveId(s.id);
+                setBurst((n) => n + 1);
+              }}
+            >
+              <span aria-hidden="true">{s.emoji}</span>
+              {s.tab}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="demo-stage">
-        <div key={burst} className="demo-shake" style={{ position: 'absolute', inset: 0 }}>
+        <div key={burst} className="demo-shake">
           <img src={gameImageUrl(scene.world)} alt="" className="demo-world" />
           <div className="demo-impact" />
 
@@ -137,13 +144,6 @@ export function GiftDemo() {
           </div>
         </div>
       </div>
-
-      <p className="demo-caption" aria-live="polite">
-        <b>
-          {scene.gift} ×{scene.count}
-        </b>{' '}
-        en {scene.tab}: {scene.result.toLowerCase()} al instante, sin que toques nada.
-      </p>
     </div>
   );
 }

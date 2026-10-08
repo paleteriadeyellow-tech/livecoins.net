@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { DOWNLOAD_URL, games, PREMIUM_PRICE } from '../data/content';
+import { DOWNLOAD_URL, games, PREMIUM_PRICE, whatsappBuyUrl } from '../data/content';
 import { GameImage } from './GameImage';
 import { Icon } from './Icon';
 
@@ -18,26 +18,18 @@ export function GamesGrid() {
   ];
 
   return (
-    <section id="juegos" className="section section-alt">
+    <section id="juegos" className="section">
       <div className="wrap">
-        <div className="section-head split">
-          <div>
-            <p className="kicker">Catálogo</p>
-            <h2 className="h-section">Juegos que el chat ya sabe controlar</h2>
-          </div>
-          <div style={{ display: 'grid', gap: 20 }}>
+        <div className="sec-head split">
+          <h2 className="title">{games.length} juegos que tu chat ya sabe controlar</h2>
+          <div style={{ display: 'grid', gap: 20, justifyItems: 'start' }}>
             <p className="lead">
-              Minecraft, Mario, Plants vs Zombies, GTA V y más, conectados y listos. Empiezas con{' '}
+              Minecraft, Mario, Plants vs Zombies, GTA V y más, listos para conectar. Empiezas con{' '}
               {free.length} gratis y Premium abre el resto.
             </p>
-            <div className="filter" role="group" aria-label="Filtrar juegos">
+            <div className="seg" role="group" aria-label="Filtrar juegos">
               {options.map((o) => (
-                <button
-                  key={o.id}
-                  type="button"
-                  aria-pressed={filter === o.id}
-                  onClick={() => setFilter(o.id)}
-                >
+                <button key={o.id} type="button" aria-pressed={filter === o.id} onClick={() => setFilter(o.id)}>
                   {o.label}
                   <span className="count">{o.count}</span>
                 </button>
@@ -48,8 +40,8 @@ export function GamesGrid() {
 
         <ul className="games">
           {visible.map((g) => (
-            <li key={g.id} className="game">
-              <div className="game-art">
+            <li key={g.id} className="game-item">
+              <div className="game">
                 <GameImage game={g} />
                 {g.premium && <span className="game-badge">Premium</span>}
               </div>
@@ -61,15 +53,21 @@ export function GamesGrid() {
           ))}
         </ul>
 
-        <div className="games-foot">
-          <p>
-            <b>Todo el catálogo por {PREMIUM_PRICE} al mes.</b> Incluye PvZ Fusion, R.E.P.O., Left 4
-            Dead 2, GTA V, Crash Team Racing y Geometry Dash.
-          </p>
-          <a href={DOWNLOAD_URL} className="btn btn-coin">
-            <Icon name="download" size={18} />
-            Descargar y probar gratis
-          </a>
+        <div className="games-cta">
+          <div>
+            <strong>Todo el catálogo por {PREMIUM_PRICE} al mes</strong>
+            <p>Incluye PvZ Fusion, R.E.P.O., Left 4 Dead 2, GTA V, Crash Team Racing y Geometry Dash.</p>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <a href={DOWNLOAD_URL} className="btn btn-line">
+              <Icon name="download" size={18} />
+              Probar gratis
+            </a>
+            <a href={whatsappBuyUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-coin">
+              <Icon name="chat" size={18} />
+              Comprar Premium
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -6,7 +6,7 @@ const steps = [
     desc: 'Rosa, TikTok, Dona, León… Livecoins lo detecta en tu LIVE en el momento en que llega.',
   },
   {
-    title: 'Tú decides qué hace cada regalo',
+    title: 'Livecoins hace lo que elegiste',
     desc: 'Un spawn, una explosión, un sonido o un clip. Lo configuras una vez desde el panel.',
   },
   {
@@ -18,22 +18,25 @@ const steps = [
 export function HowItWorks() {
   return (
     <section id="como-funciona" className="section">
-      <div className="wrap how-grid">
-        <div>
-          <p className="kicker">Cómo funciona</p>
-          <h2 className="h-section">Un regalo entra. Algo pasa en tu juego.</h2>
-          <ol className="steps" style={{ marginTop: 34 }}>
-            {steps.map((s, n) => (
-              <li key={s.title} className="step">
-                <span className="step-n">{n + 1}</span>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.desc}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+      <div className="wrap">
+        <div className="sec-head split">
+          <h2 className="title">Un regalo entra. Algo pasa en tu juego.</h2>
+          <p className="lead">
+            Así de directo. No copias códigos ni configuras servidores: conectas tu cuenta y eliges qué
+            hace cada regalo.
+          </p>
         </div>
+
+        <ol className="flow">
+          {steps.map((s, n) => (
+            <li key={s.title}>
+              <span className="flow-n">{n + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </li>
+          ))}
+        </ol>
+
         <GiftDemo />
       </div>
     </section>

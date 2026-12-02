@@ -42,6 +42,7 @@ export function Pricing() {
     <section id="planes" className="section">
       <div className="wrap">
         <div className="sec-head center">
+          <span className="eyebrow">Planes</span>
           <h2 className="title" style={{ maxWidth: '18ch' }}>
             Empieza gratis. Sube a Premium cuando tu LIVE lo pida.
           </h2>
@@ -51,7 +52,7 @@ export function Pricing() {
         </div>
 
         <div className="plans">
-          <article className="plan">
+          <article className="plan glass">
             <h3>Gratis</h3>
             <div className="plan-price">
               <strong>$0</strong>
@@ -65,7 +66,7 @@ export function Pricing() {
             </a>
           </article>
 
-          <article className="plan plan-premium">
+          <article className="plan glass plan-premium">
             <span className="plan-tag">El más elegido</span>
             <h3>Premium</h3>
             <div className="plan-price">
@@ -81,7 +82,7 @@ export function Pricing() {
             <p className="plan-note">Después de pagar, cierra sesión en la app y vuelve a entrar.</p>
           </article>
 
-          <article className="plan">
+          <article className="plan glass">
             <h3>Agencia</h3>
             <div className="plan-price">
               <strong>$0</strong>
@@ -110,7 +111,7 @@ export function Pricing() {
         </button>
 
         {compare && (
-          <div id="comparar-planes" className="compare">
+          <div id="comparar-planes" className="compare glass">
             <table>
               <thead>
                 <tr>

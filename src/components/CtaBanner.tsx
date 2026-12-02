@@ -7,7 +7,7 @@ export function CtaBanner() {
     <section className="final">
       <Wall />
       <div className="final-shade" />
-      <div className="wrap">
+      <div className="wrap"><div className="glass final-card">
         <h2 className="display">Haz que tu próximo LIVE se juegue entre todos</h2>
         <p className="lead">
           Descarga Livecoins, inicia sesión con tu cuenta de TikTok y en minutos tu chat ya está
@@ -23,7 +23,7 @@ export function CtaBanner() {
             Hablar por WhatsApp
           </a>
         </div>
-      </div>
+      </div></div>
     </section>
   );
 }

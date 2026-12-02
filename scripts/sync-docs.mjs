@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readdir, unlink } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,5 +29,8 @@ for (const name of stale) {
   await unlink(path.join(docsAssets, name));
 }
 
-console.log('docs synced:', hashed.join(', '));
+// Imágenes y videos del diseño (public/media → docs/media).
+await cp(path.join(dist, 'media'), path.join(docs, 'media'), { recursive: true });
+
+console.log('docs synced:', hashed.join(', '), '+ media/');
 if (stale.length) console.log('removed stale:', stale.join(', '));

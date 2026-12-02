@@ -73,7 +73,7 @@ export function GiftDemo() {
   }, []);
 
   return (
-    <div className="demo">
+    <div className="demo glass">
       <div className="demo-bar">
         <p aria-live="polite">
           <b>

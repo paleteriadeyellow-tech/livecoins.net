@@ -3,14 +3,16 @@ import {
   APP_VERSION,
   DOWNLOAD_SIZE,
   DOWNLOAD_URL,
-  HERO_VIDEO,
+  HERO_REEL,
   gameImageUrl,
   games,
   publicAsset,
-  screenshots,
+  reelPoster,
+  reelVideo,
 } from '../data/content';
 import { Icon } from './Icon';
 import { CoinMark } from './Logo';
+import { LazyVideo } from './LazyVideo';
 import { Wall } from './Wall';
 
 const events = [
@@ -34,33 +36,26 @@ function LiveScene() {
   const ev = events[i];
   const cycle = events.reduce((a, e) => a + e.coins, 0);
   const total =
-    Math.floor(tick / events.length) * cycle + events.slice(0, i + 1).reduce((a, e) => a + e.coins, 0);
+    30000 + Math.floor(tick / events.length) * cycle + events.slice(0, i + 1).reduce((a, e) => a + e.coins, 0);
 
   useEffect(() => {
-    const t = window.setInterval(() => setTick((n) => n + 1), 2800);
+    const t = window.setInterval(() => {
+      if (!document.hidden) setTick((n) => n + 1);
+    }, 3200);
     return () => window.clearInterval(t);
   }, []);
 
   const lines = [chat[tick % chat.length], chat[(tick + 1) % chat.length]];
 
   return (
-    <div className="live-scene" role="img" aria-label="Simulación de un TikTok LIVE: los regalos activan acciones en el juego">
+    <div className="scene" role="img" aria-label="Simulación de un TikTok LIVE: los regalos activan acciones en el juego">
+      <div className="scene-glow" />
       <div className="phone">
         <div className="phone-screen">
-          <video
-            src={publicAsset(`video/${HERO_VIDEO}`)}
-            poster={gameImageUrl(screenshots.panel)}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
+          <LazyVideo src={reelVideo(HERO_REEL)} poster={reelPoster(HERO_REEL)} label="Animación de regalo de Livecoins" />
           <div className="phone-shade" />
           <div className="phone-top">
-            <span className="p-avatar">
-              <span />
-            </span>
+            <span className="p-avatar" />
             <span className="p-user">
               <b>tu_canal</b>
               <small>1.2K viendo</small>
@@ -89,7 +84,7 @@ function LiveScene() {
         </div>
       </div>
 
-      <div key={`c-${tick}`} className="float-card action-card">
+      <div key={`c-${tick}`} className="glass float-card action-card">
         <div className="ac-head">
           <span className="dot" />
           Livecoins lo activó
@@ -99,17 +94,22 @@ function LiveScene() {
         </p>
         <p className="ac-result">{ev.result}</p>
         <div className="ac-game">
-          <img src={gameImageUrl(ev.img)} alt="" />
+          <img src={gameImageUrl(ev.img)} alt="" width={28} height={28} />
           {ev.game}
         </div>
       </div>
 
-      <div className="float-card coin-card">
+      <div className="glass float-card coin-card">
         <small>Monedas en este LIVE</small>
         <strong>
           <CoinMark size={22} />
           {total.toLocaleString('es-MX')}
         </strong>
+      </div>
+
+      <div className="glass float-card overlay-card">
+        <img src={publicAsset('media/overlays/corazones.webp')} alt="" width={306} height={171} />
+        <span>Overlay · Contador de corazones</span>
       </div>
     </div>
   );
@@ -130,26 +130,25 @@ export function Hero() {
         <Wall />
         <div className="hero-shade" />
         <div className="wrap hero-grid">
-          <div className="enter">
-            <span className="tag">
-              <i />
-              App para TikTok LIVE en Windows
+          <div className="hero-copy enter">
+            <span className="chip glass">
+              <i className="live-dot" />
+              Nuevo · Livecoins {APP_VERSION} para Windows
             </span>
             <h1 className="display">
-              <span className="glitch">Tu chat ya no solo mira.</span>
-              <span className="dim">Ahora juega contigo.</span>
+              Tu chat ya no solo mira. <span className="grad">Ahora juega contigo.</span>
             </h1>
             <p className="lead">
               Livecoins conecta los regalos de tu TikTok LIVE con tus juegos y tu OBS. Una rosa suelta
               enemigos, un león trae al jefe final, y tu audiencia se queda para ver qué pasa después.
             </p>
             <div className="hero-ctas">
-              <a href={DOWNLOAD_URL} className="btn btn-coin">
+              <a href={DOWNLOAD_URL} className="btn btn-coin btn-lg">
                 <Icon name="download" size={19} />
                 Descargar gratis
               </a>
-              <a href="#como-funciona" className="btn btn-line">
-                <Icon name="play" size={16} />
+              <a href="#como-funciona" className="btn btn-glass btn-lg">
+                <Icon name="play" size={15} />
                 Ver cómo funciona
               </a>
             </div>
@@ -160,7 +159,7 @@ export function Hero() {
               </li>
               <li>
                 <Icon name="box" size={15} />
-                Versión {APP_VERSION}, {DOWNLOAD_SIZE.replace('~', '')}
+                Versión {APP_VERSION} · {DOWNLOAD_SIZE.replace('~', '')}
               </li>
               <li>
                 <Icon name="shield" size={15} />
@@ -175,14 +174,16 @@ export function Hero() {
       </section>
 
       <section className="numbers" aria-label="Livecoins en cifras">
-        <ul className="wrap">
-          {numbers.map((n) => (
-            <li key={n.v}>
-              <strong>{n.k}</strong>
-              <span>{n.v}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="wrap">
+          <ul className="glass numbers-bar">
+            {numbers.map((n) => (
+              <li key={n.v}>
+                <strong>{n.k}</strong>
+                <span>{n.v}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </>
   );

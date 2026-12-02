@@ -1,9 +1,9 @@
 export const WHATSAPP_NUMBER = '522202079074';
 export const PREMIUM_PRICE = '$17 USD';
-export const APP_VERSION = '1.7.1';
+export const APP_VERSION = '1.7.24';
 export const DOWNLOAD_URL =
-  'https://github.com/paleteriadeyellow-tech/exe/releases/download/world/Livecoins.Setup.1.7.1.exe';
-export const DOWNLOAD_SIZE = '~575 MB';
+  'https://github.com/paleteriadeyellow-tech/exe/releases/download/world/Livecoins.Setup.1.7.24.exe';
+export const DOWNLOAD_SIZE = '~506 MB';
 export const RELEASES_URL = 'https://github.com/paleteriadeyellow-tech/exe/releases';
 export const AGENCY_APPLY_URL =
   'https://www.tiktok.com/tcn/scout_creators?use_spark=1&__live_platform__=webcast&hide_nav_bar=1&web_fit_status_bar=1&agency_scout_source=qr_code_leads&ShareLinkID=7373591056006957829';
@@ -30,14 +30,14 @@ export function whatsappBuyUrl(username = '') {
 
 /** Rutas bajo /screenshots/ (public/) */
 export const screenshots = {
-  login: 'screenshots/panel-juegos.png',
-  panel: 'screenshots/panel-juegos.png',
+  login: 'media/app/panel-juegos.webp',
+  panel: 'media/app/panel-juegos.webp',
   videosAi: 'screenshots/videos-ai.png',
-  acciones: 'screenshots/acciones.png',
-  regalos: 'screenshots/regalos.png',
-  alertasSonoras: 'screenshots/alertas-sonoras.png',
-  chatTts: 'screenshots/chat-tts.png',
-  temporizador: 'screenshots/temporizador.png',
+  acciones: 'media/app/acciones.webp',
+  regalos: 'media/app/regalos.webp',
+  alertasSonoras: 'media/app/alertas-sonoras.webp',
+  chatTts: 'media/app/chat-tts.webp',
+  temporizador: 'media/app/temporizador.webp',
   winscounter: 'screenshots/overlay-winscounter.png',
   joinlive: 'screenshots/overlay-joinlive.png',
   meta: 'screenshots/overlay-meta.png',
@@ -51,7 +51,37 @@ export const stats = [
   { value: '3:4', label: 'Formato TikTok LIVE' },
 ];
 
-export const HERO_VIDEO = 'Kitty x3.webm';
+export const HERO_REEL = 'cofre';
+
+/** Animaciones reales de la app (mp4 ligero + póster webp en /media/reels). */
+export const reels = [
+  { id: 'guante', label: 'Guante' },
+  { id: 'cofre', label: 'Cofre TikTok' },
+  { id: 'corgi', label: 'Quiéreme' },
+  { id: 'enigma', label: 'Enigma' },
+  { id: 'guardian', label: 'Guardián' },
+  { id: 'x3', label: 'Combo x3' },
+] as const;
+
+export const reelVideo = (id: string) => `media/reels/${id}.mp4`;
+export const reelPoster = (id: string) => `media/reels/${id}.webp`;
+
+/** Novedades recientes, con capturas reales de los overlays. */
+export const novedades = [
+  { id: 'corazones', title: 'Contador de corazones', desc: 'Barra de vidas estilo gamer que baja con cada regalo.', img: 'media/overlays/corazones.webp', tag: 'Nuevo' },
+  { id: 'nivel-fan', title: 'Subida de nivel de fan', desc: 'Animación cuando un fan sube de nivel en tu LIVE.', img: 'media/overlays/nivel-fan.webp', tag: 'Nuevo' },
+  { id: 'creditos', title: 'Créditos del live', desc: 'Cierra tu transmisión como película, con tus donadores.', img: 'media/overlays/creditos.webp', tag: 'Nuevo' },
+  { id: 'arbol', title: 'Árbol de Navidad', desc: 'Esferas con la foto de quien envía el regalo.', img: 'media/overlays/arbol.webp', tag: 'Navidad' },
+  { id: 'combo', title: 'Combo de regalos', desc: '7 diseños para mostrar rachas de regalos en pantalla.', img: 'media/overlays/combo.webp', tag: '7 diseños' },
+  { id: 'navidad', title: 'Jarrón navideño', desc: 'Se llena con cada regalo, con luces y nieve.', img: 'media/overlays/navidad.webp', tag: 'Navidad' },
+  { id: 'metas', title: 'Barras de meta PRO', desc: 'Metas de monedas, likes y seguidores con efectos.', img: 'media/overlays/metas.webp', tag: 'PRO' },
+  { id: 'ranking', title: 'Ranking rotatorio', desc: 'Top likes y top diamantes que se alternan solos.', img: 'media/overlays/ranking.webp', tag: 'Top' },
+] as const;
+
+export const extras = [
+  { id: 'streamdeck', title: 'Plugin de Stream Deck', desc: 'Dispara acciones, sonidos y videos desde tu Elgato Stream Deck con un toque.', img: 'media/app/streamdeck.webp' },
+  { id: 'android', title: 'App para Android', desc: 'Stickers, sonidos y alertas desde tu celular, sincronizados con tu PC.', img: 'media/app/android.webp' },
+] as const;
 
 export const giftReactions = [
   {

@@ -1,6 +1,7 @@
 import { Header } from '../components/Header';
 import { Hero } from '../components/Hero';
 import { HowItWorks } from '../components/HowItWorks';
+import { Novedades } from '../components/Novedades';
 import { GamesGrid } from '../components/GamesGrid';
 import { Features } from '../components/Features';
 import { AppShowcase } from '../components/AppShowcase';
@@ -17,6 +18,7 @@ export function LandingPage() {
       <main>
         <Hero />
         <HowItWorks />
+        <Novedades />
         <GamesGrid />
         <Features />
         <AppShowcase />

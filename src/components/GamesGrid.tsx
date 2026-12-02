@@ -21,7 +21,10 @@ export function GamesGrid() {
     <section id="juegos" className="section">
       <div className="wrap">
         <div className="sec-head split">
-          <h2 className="title">{games.length} juegos que tu chat ya sabe controlar</h2>
+          <div>
+            <span className="eyebrow">Juegos</span>
+            <h2 className="title">{games.length} juegos que tu chat ya sabe controlar</h2>
+          </div>
           <div style={{ display: 'grid', gap: 20, justifyItems: 'start' }}>
             <p className="lead">
               Minecraft, Mario, Plants vs Zombies, GTA V y más, listos para conectar. Empiezas con{' '}
@@ -53,7 +56,7 @@ export function GamesGrid() {
           ))}
         </ul>
 
-        <div className="games-cta">
+        <div className="games-cta glass">
           <div>
             <strong>Todo el catálogo por {PREMIUM_PRICE} al mes</strong>
             <p>Incluye PvZ Fusion, R.E.P.O., Left 4 Dead 2, GTA V, Crash Team Racing y Geometry Dash.</p>

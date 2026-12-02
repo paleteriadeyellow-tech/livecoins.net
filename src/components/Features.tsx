@@ -1,16 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { publicAsset, screenshots } from '../data/content';
-
-const overlays = [
-  'Contador de wins',
-  'Meta de regalos',
-  'Batalla de likes',
-  'Batalla de regalos',
-  'Ranking de donadores',
-  'Alcancía de regalos',
-  'Alerta de seguidor',
-  'Únete al LIVE',
-];
+import { novedades, publicAsset, screenshots } from '../data/content';
 
 const stops = [
   {
@@ -81,7 +70,10 @@ export function Features() {
     <section id="herramientas" className="section">
       <div className="wrap">
         <div className="sec-head split">
-          <h2 className="title">Todo tu LIVE, manejado desde un solo panel</h2>
+          <div>
+            <span className="eyebrow">Herramientas</span>
+            <h2 className="title">Todo tu LIVE, manejado desde un solo panel</h2>
+          </div>
           <p className="lead">
             Estas son pantallas reales de la app. Toca cada función para ver cómo se configura.
           </p>
@@ -115,7 +107,7 @@ export function Features() {
             ))}
           </div>
 
-          <div className="window" id="tour-panel" role="tabpanel" aria-labelledby={`tab-${stop.id}`}>
+          <div className="window glass" id="tour-panel" role="tabpanel" aria-labelledby={`tab-${stop.id}`}>
             <div className="window-bar">
               <i />
               <i />
@@ -124,15 +116,15 @@ export function Features() {
             </div>
             <div className="window-body">
               {stop.shot ? (
-                <img key={stop.id} src={publicAsset(stop.shot)} alt={`Pantalla de ${stop.window} en Livecoins`} />
+                <img key={stop.id} src={publicAsset(stop.shot)} decoding="async" alt={`Pantalla de ${stop.window} en Livecoins`} />
               ) : (
-                <div key={stop.id}>
-                  <p className="ov-big">40+</p>
-                  <ul className="ov-list">
-                    {overlays.map((o) => (
-                      <li key={o}>{o}</li>
-                    ))}
-                  </ul>
+                <div key={stop.id} className="ov-grid">
+                  {novedades.slice(0, 6).map((o) => (
+                    <figure key={o.id}>
+                      <img src={publicAsset(o.img)} alt={o.title} loading="lazy" decoding="async" width={612} height={342} />
+                      <figcaption>{o.title}</figcaption>
+                    </figure>
+                  ))}
                 </div>
               )}
             </div>

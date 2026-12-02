@@ -24,7 +24,7 @@ export function Header() {
 
   return (
     <header className={`site-header ${scrolled || open ? 'is-scrolled' : ''}`}>
-      <div className="wrap">
+      <div className="wrap nav-shell">
         <a href="#inicio" aria-label="Livecoins, ir al inicio">
           <Logo />
         </a>

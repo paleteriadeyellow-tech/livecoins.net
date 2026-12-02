@@ -34,6 +34,7 @@ export function DownloadSection() {
     <section id="instalar" className="section">
       <div className="wrap install">
         <div>
+          <span className="eyebrow">Instalar</span>
           <h2 className="title">Listo para transmitir en un par de minutos</h2>
 
           <ol className="isteps">
@@ -50,10 +51,10 @@ export function DownloadSection() {
               <Icon name="download" size={19} />
               Descargar Livecoins {APP_VERSION}
             </a>
-            <span>{DOWNLOAD_SIZE.replace('~', '')}, instalador para Windows</span>
+            <span>{DOWNLOAD_SIZE.replace('~', '')} · instalador para Windows 10 y 11</span>
           </div>
 
-          <div className="smartscreen">
+          <div className="smartscreen glass">
             <div className="ss-window" aria-hidden="true">
               <b>Windows protegió su PC</b>
               <p>Microsoft Defender SmartScreen impidió el inicio de una aplicación no reconocida.</p>
@@ -71,7 +72,7 @@ export function DownloadSection() {
 
         <div>
           <TutorialVideo />
-          <div className="faq">
+          <div className="faq glass">
             <h3>Preguntas frecuentes</h3>
             {faqs.map((f) => (
               <details key={f.q}>

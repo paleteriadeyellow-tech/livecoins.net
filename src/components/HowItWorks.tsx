@@ -20,7 +20,10 @@ export function HowItWorks() {
     <section id="como-funciona" className="section">
       <div className="wrap">
         <div className="sec-head split">
-          <h2 className="title">Un regalo entra. Algo pasa en tu juego.</h2>
+          <div>
+            <span className="eyebrow">Cómo funciona</span>
+            <h2 className="title">Un regalo entra. Algo pasa en tu juego.</h2>
+          </div>
           <p className="lead">
             Así de directo. No copias códigos ni configuras servidores: conectas tu cuenta y eliges qué
             hace cada regalo.
@@ -29,7 +32,7 @@ export function HowItWorks() {
 
         <ol className="flow">
           {steps.map((s, n) => (
-            <li key={s.title}>
+            <li key={s.title} className="glass">
               <span className="flow-n">{n + 1}</span>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
